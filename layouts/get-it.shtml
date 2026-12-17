@@ -48,4 +48,18 @@
 <body id="body">
 	<h1 :text="$page.title"></h1>
 	<div :html="$page.content()"></div>
+	<script type="text/javascript">
+		(async () => {
+			const pricingEl = document.getElementById('pricing');
+			try {
+				const result = await Paddle.PricePreview({ items: itemsList });
+				const subtotal = result?.data?.details?.lineItems?.[0]?.formattedTotals?.total;
+				if (subtotal) {
+					pricingEl.textContent = subtotal;
+				}
+			} catch (err) {
+				console.error('Failed to load Paddle price preview:', err);
+			}
+		})();
+	</script>
 </body>
